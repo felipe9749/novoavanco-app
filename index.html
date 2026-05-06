@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1B3A6E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NovoAvanço">
+<meta name="description" content="Calculadora de Preços NovoAvanço 2026 — Simulação e Proposta">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Calculadora NovoAvanço 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2231;
+    --border: #2a3447;
+    --border2: #374151;
+    --accent: #3b82f6;
+    --accent2: #1d4ed8;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; font-size: 13px; }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .header-brand { display: flex; align-items: center; gap: 12px; }
+  .header-logo {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: #fff;
+  }
+  .header-title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .header-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  .badge {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 11px; color: var(--text2); font-family: var(--mono);
+  }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 4px; padding: 14px 28px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .tab {
+    padding: 9px 18px; border-radius: 8px 8px 0 0;
+    cursor: pointer; font-size: 12px; font-weight: 500;
+    color: var(--text3); border: 1px solid transparent;
+    border-bottom: none; transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text2); background: var(--surface); }
+  .tab.active {
+    color: var(--text); background: var(--surface);
+    border-color: var(--border); border-bottom-color: var(--surface);
+    position: relative; top: 1px;
+  }
+  .tab-icon { margin-right: 6px; }
+
+  /* ── CONTENT ── */
+  .content { padding: 24px 28px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION HEADERS ── */
+  .sec-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  .sec-dot.green { background: var(--green); }
+  .sec-dot.yellow { background: var(--yellow); }
+  .sec-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .sec-sub { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  /* ── GRID DUAL PANEL ── */
+  .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .card-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface2);
+  }
+  .card-head-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-head-title .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .card-head-title .dot.green { background: var(--green); }
+  .card-body { padding: 14px 16px; }
+
+  /* ── PRODUCT TABLE ── */
+  .prod-table { width: 100%; border-collapse: collapse; }
+  .prod-table th {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text3);
+    padding: 6px 8px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .prod-table td { padding: 4px 4px; vertical-align: middle; }
+  .prod-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+
+  .row-num {
+    font-size: 10px; color: var(--text3); font-family: var(--mono);
+    width: 22px; text-align: center;
+  }
+
+  /* ── INPUTS ── */
+  select, input[type="number"], input[type="text"] {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-family: var(--sans);
+    font-size: 12px; padding: 5px 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none; width: 100%;
+  }
+  select:focus, input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.15);
+  }
+  select { cursor: pointer; }
+  select option[disabled] { color: var(--text3); }
+  select optgroup { color: var(--accent); font-weight: 600; background: var(--surface); }
+  select option { color: var(--text); background: var(--bg); }
+
+  .input-calc {
+    background: transparent; border: none; border-radius: 0;
+    color: var(--green); font-family: var(--mono); font-size: 12px;
+    font-weight: 500; text-align: right; padding: 5px 6px;
+    cursor: default; pointer-events: none;
+  }
+  .input-calc.has-value { color: var(--green); }
+  .input-calc.empty { color: var(--text3); }
+
+  .col-produto { width: 44%; }
+  .col-qde { width: 13%; }
+  .col-qtd { width: 13%; }
+  .col-setup { width: 15%; }
+  .col-mens { width: 15%; }
+
+  /* ── TOTALS ROW ── */
+  .totals-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 14px;
+  }
+  .total-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .total-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .total-val { font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--text); }
+  .total-val.green { color: var(--green); }
+  .total-min { font-size: 10px; color: var(--text3); margin-top: 4px; }
+  .total-min span { color: var(--yellow); }
+
+  /* ── PROPOSTA DISCOUNT ── */
+  .discount-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 10px;
+  }
+  .discount-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .discount-label { font-size: 10px; color: var(--text3); margin-bottom: 6px; }
+  .discount-final {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(59,130,246,0.1));
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 8px; padding: 12px 14px; margin-top: 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .discount-final-label { font-size: 10px; color: var(--green); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .discount-final-val { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--green); }
+
+  /* ── FATURAMENTO ── */
+  .fat-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 20px;
+  }
+  .fat-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; align-items: end; }
+  .fat-field label { font-size: 10px; color: var(--text3); display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ref-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 10px; text-align: center;
+  }
+  .ref-box-label { font-size: 10px; color: var(--text3); margin-bottom: 3px; }
+  .ref-box-val { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--yellow); }
+  .status-ok {
+    background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 6px; padding: 6px 10px; text-align: center;
+    font-size: 11px; font-weight: 600; color: var(--green);
+  }
+  .status-alert {
+    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 6px; padding: 6px 10px; text-align: center;
+    font-size: 11px; font-weight: 600; color: var(--red);
+  }
+  .status-neutral {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; text-align: center;
+    font-size: 11px; color: var(--text3);
+  }
+
+  /* ── IMPLANTAÇÃO ── */
+  .imp-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; margin-bottom: 20px;
+  }
+  .imp-table { width: 100%; border-collapse: collapse; }
+  .imp-table th {
+    background: var(--surface2); padding: 10px 14px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text3); font-weight: 600; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .imp-table th:not(:first-child) { text-align: center; }
+  .imp-table td {
+    padding: 10px 14px; font-size: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .imp-table td:not(:first-child) { text-align: center; font-family: var(--mono); }
+  .imp-table tr:last-child td { border-bottom: none; }
+  .imp-express { color: var(--accent); font-weight: 500; }
+  .imp-padrao { color: var(--yellow); font-weight: 500; }
+  .imp-fat { color: var(--text3); font-size: 11px; }
+  .imp-highlight { background: rgba(59,130,246,0.05); }
+  .imp-cost-row { background: var(--surface2); }
+
+  /* ── CMA IA TAB ── */
+  .cmaia-table { width: 100%; border-collapse: collapse; }
+  .cmaia-table th {
+    background: var(--surface2); padding: 10px 14px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text3); font-weight: 600; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .cmaia-table th:not(:first-child) { text-align: center; }
+  .cmaia-table td {
+    padding: 11px 14px; font-size: 12px;
+    border-bottom: 1px solid var(--border); color: var(--text);
+  }
+  .cmaia-table td:not(:first-child) { text-align: center; font-family: var(--mono); }
+  .cmaia-table tr:last-child td { border-bottom: none; }
+  .cmaia-table tr:hover td { background: rgba(59,130,246,0.04); }
+  .cmaia-note {
+    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 8px; padding: 12px 14px; margin-top: 14px;
+    font-size: 11px; color: var(--yellow); line-height: 1.6;
+  }
+  .cmaia-desc {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px; margin-bottom: 16px;
+    font-size: 12px; color: var(--text2); line-height: 1.7;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding: 7px 16px; border-radius: 7px; font-size: 12px;
+    font-weight: 500; cursor: pointer; border: none;
+    font-family: var(--sans); transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-ghost {
+    background: transparent; color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+  .btn-danger { background: rgba(239,68,68,0.1); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+  .btn-danger:hover { background: rgba(239,68,68,0.2); }
+
+  .actions-bar { display: flex; gap: 8px; align-items: center; }
+
+  /* ── MISC ── */
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+  .label-inline { font-size: 11px; color: var(--text3); }
+  .tag {
+    display: inline-block; padding: 2px 7px; border-radius: 4px;
+    font-size: 10px; font-weight: 600; font-family: var(--mono);
+  }
+  .tag-blue { background: rgba(59,130,246,0.15); color: var(--accent); }
+  .tag-green { background: rgba(16,185,129,0.15); color: var(--green); }
+  .tag-yellow { background: rgba(245,158,11,0.15); color: var(--yellow); }
+  .tag-red { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  .info-bar {
+    display: flex; gap: 16px; padding: 12px 16px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; margin-bottom: 16px;
+  }
+  .info-item { display: flex; flex-direction: column; gap: 2px; }
+  .info-key { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .info-val { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); }
+
+  /* Animation */
+  .calc-flash { animation: flash 0.3s ease; }
+  @keyframes flash { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+
+  /* Print */
+  @media print {
+    .tabs, .actions-bar, .btn { display: none !important; }
+    body { background: #fff; color: #000; }
+    .card, .fat-section, .imp-section { border: 1px solid #ccc; box-shadow: none; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  .imp-recommended { 
+    background: rgba(59,130,246,0.08); 
+    border-left: 3px solid var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">N</div>
+    <div>
+      <div class="header-title">NovoAvanço — Calculadora de Preços</div>
+      <div class="header-sub">Tabela 2026 · Simulação e Proposta</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <div class="badge">Tabela 2026</div>
+    <button class="btn btn-ghost" onclick="clearAll()">↺ Limpar tudo</button>
+    <button class="btn btn-primary" onclick="window.print()">⎙ Imprimir</button>
+    <button class="btn" style="background:#8DC63F;color:#1B3A6E;font-weight:700;font-size:13px;padding:8px 18px;border-radius:8px;" onclick="abrirProposta()">⚙ Gerar Proposta</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('calc')">
+    <span class="tab-icon">⚡</span>Calculadora
+  </div>
+  <div class="tab" onclick="showTab('cmaia')">
+    <span class="tab-icon">🤖</span>CMA IA
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TAB: CALCULADORA
+══════════════════════════════════════════════════ -->
+<div id="tab-calc" class="tab-panel active content">
+
+  <!-- ── DADOS DO CLIENTE ── -->
+  <div class="fat-section" style="margin-bottom:20px;">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:#8DC63F;"></div>
+      <div class="sec-title">Dados do Cliente</div>
+      <div class="sec-sub">Usados na geração da proposta</div>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;">
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Nome da Empresa / Cliente</label>
+        <input type="text" id="cli-nome" placeholder="ex: Supermercado Tio da Breja">
+      </div>
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">CNPJ</label>
+        <input type="text" id="cli-cnpj" placeholder="00.000.000/0000-00">
+      </div>
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Telefone</label>
+        <input type="text" id="cli-tel" placeholder="(31) 9 9999-9999">
+      </div>
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Responsável pela negociação</label>
+        <input type="text" id="cli-responsavel" placeholder="Nome do contato">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:10px;">
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Forma de Pagamento</label>
+        <input type="text" id="cli-pagamento" value="Entrada via PIX mais 3x boleto">
+      </div>
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Validade da Proposta</label>
+        <input type="text" id="cli-validade" value="7 dias">
+      </div>
+      <div>
+        <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Tipo de Implantação</label>
+        <select id="cli-implantacao">
+          <option value="PRESENCIAL — Padrão">PRESENCIAL — Padrão</option>
+          <option value="EXPRESS">EXPRESS</option>
+          <option value="REMOTO">REMOTO</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUAL PANEL: SIMULAÇÃO + PROPOSTA -->
+  <div class="dual-panel">
+
+    <!-- ── SIMULAÇÃO ── -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-title"><span class="dot"></span>SIMULAÇÃO</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px;" onclick="addRow('sim')">+ Linha</button>
+          <button class="btn btn-danger" style="font-size:11px;padding:4px 10px;" onclick="removeLastRow('sim')">− Linha</button>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <table class="prod-table" style="padding:0;">
+          <thead>
+            <tr>
+              <th style="width:22px;padding:8px 6px 8px 14px;">#</th>
+              <th class="col-produto" style="padding:8px 8px 8px 8px;">Produto</th>
+              <th class="col-qde" style="text-align:center;">Qde Setup</th>
+              <th class="col-qtd" style="text-align:center;">Quantidade</th>
+              <th class="col-setup" style="text-align:right;">Setup R$</th>
+              <th class="col-mens" style="text-align:right;padding-right:14px;">Mensalidade R$</th>
+            </tr>
+          </thead>
+          <tbody id="sim-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- TOTALS SIM -->
+      <div style="padding:14px 16px; border-top:1px solid var(--border);">
+        <div class="totals-row">
+          <div class="total-box">
+            <div class="total-label">Total Setup</div>
+            <div class="total-val" id="sim-total-setup">R$ 0,00</div>
+            <div class="total-min">Mín. (50%) <span id="sim-min-setup">R$ 0,00</span></div>
+          </div>
+          <div class="total-box">
+            <div class="total-label">Total Mensalidade</div>
+            <div class="total-val" id="sim-total-mens">R$ 0,00</div>
+            <div class="total-min">Mín. (80%) <span id="sim-min-mens">R$ 0,00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROPOSTA ── -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-title"><span class="dot green"></span>PROPOSTA NovoAvanço 2026</div>
+        <div class="badge" style="font-size:10px;">Espelha simulação</div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <table class="prod-table">
+          <thead>
+            <tr>
+              <th style="width:22px;padding:8px 6px 8px 14px;">#</th>
+              <th class="col-produto" style="padding:8px 8px 8px 8px;">Produto</th>
+              <th class="col-qde" style="text-align:center;">Qde Setup</th>
+              <th class="col-qtd" style="text-align:center;">Quantidade</th>
+              <th class="col-setup" style="text-align:right;">Setup R$</th>
+              <th class="col-mens" style="text-align:right;padding-right:14px;">Mensalidade R$</th>
+            </tr>
+          </thead>
+          <tbody id="prop-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- TOTALS PROP + DISCOUNT -->
+      <div style="padding:14px 16px; border-top:1px solid var(--border);">
+        <div class="totals-row">
+          <div class="total-box">
+            <div class="total-label">Subtotal Setup</div>
+            <div class="total-val" id="prop-total-setup">R$ 0,00</div>
+          </div>
+          <div class="total-box">
+            <div class="total-label">Subtotal Mensalidade</div>
+            <div class="total-val" id="prop-total-mens">R$ 0,00</div>
+          </div>
+        </div>
+
+        <!-- Discount fields -->
+        <div style="margin-top:12px;">
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Desconto</div>
+          <div class="discount-row">
+            <div class="discount-box">
+              <div class="discount-label">Setup — Valor fixo a descontar (R$)</div>
+              <input type="number" id="desc-setup" placeholder="ex: 2100" min="0"
+                oninput="calcProposta()" style="font-family:var(--mono);">
+            </div>
+            <div class="discount-box">
+              <div class="discount-label">Mensalidade — Desconto em % (ex: 10 = 10%)</div>
+              <input type="number" id="desc-mens-pct" placeholder="ex: 10" min="0" max="100"
+                oninput="calcProposta()" style="font-family:var(--mono);">
+            </div>
+          </div>
+        </div>
+
+        <!-- Final totals after discount -->
+        <div class="discount-final">
+          <div>
+            <div class="discount-final-label">Setup Final</div>
+            <div class="discount-final-val" id="prop-final-setup">R$ 0,00</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:3px;" id="prop-desc-setup-info">—</div>
+          </div>
+          <div>
+            <div class="discount-final-label">Mensalidade Final</div>
+            <div class="discount-final-val" id="prop-final-mens">R$ 0,00</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:3px;" id="prop-desc-mens-info">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FATURAMENTO / REFERÊNCIA ── -->
+  <div class="fat-section">
+    <div class="sec-header">
+      <div class="sec-dot yellow"></div>
+      <div class="sec-title">Referência por Faturamento da Loja</div>
+      <div class="sec-sub">Mínimo 0,2% · Teto 0,4%</div>
+    </div>
+    <div class="fat-grid">
+      <div class="fat-field">
+        <label>Valor de faturamento mensal da loja (R$)</label>
+        <input type="number" id="faturamento" placeholder="ex: 700000" min="0"
+          oninput="calcFaturamento()" style="font-family:var(--mono);">
+      </div>
+      <div>
+        <div class="ref-box">
+          <div class="ref-box-label">Referência Mínima (0,2%)</div>
+          <div class="ref-box-val" id="fat-min">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="ref-box">
+          <div class="ref-box-label">Teto (0,4%)</div>
+          <div class="ref-box-val" id="fat-teto">—</div>
+        </div>
+      </div>
+      <div>
+        <div id="fat-status" class="status-neutral">Informe o faturamento</div>
+      </div>
+    </div>
+    <div id="fat-desc" style="margin-top:10px;font-size:11px;color:var(--text3);display:none;"></div>
+  </div>
+
+  <!-- ── IMPLANTAÇÃO ── -->
+  <div class="imp-section">
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface2);">
+      <div class="sec-header" style="margin:0;">
+        <div class="sec-dot"></div>
+        <div class="sec-title">Guia de Implantação — Express vs. Padrão</div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <span class="tag tag-blue">Express</span>
+          <span class="tag tag-yellow">Padrão</span>
+        </div>
+      </div>
+    </div>
+    <table class="imp-table">
+      <thead>
+        <tr>
+          <th>Porte da Loja</th>
+          <th>Horas Express</th>
+          <th>Horas Padrão</th>
+          <th>Faturamento máx. Express</th>
+          <th>Descrição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Loja de 1 a 2 PDVs</td>
+          <td><span class="imp-express">24h</span></td>
+          <td><span class="imp-padrao">40h</span></td>
+          <td class="imp-fat">Até R$ 200.000</td>
+          <td style="font-size:11px;color:var(--text3);">Express: foco virada de loja · Padrão: acompanhamento + treinamentos</td>
+        </tr>
+        <tr>
+          <td>Loja de 3 a 4 PDVs</td>
+          <td><span class="imp-express">40h</span></td>
+          <td><span class="imp-padrao">70h</span></td>
+          <td class="imp-fat">Até R$ 500.000</td>
+          <td style="font-size:11px;color:var(--text3);">Express: foco virada de loja · Padrão: acompanhamento + treinamentos</td>
+        </tr>
+        <tr>
+          <td>Loja de 5 a 8 PDVs</td>
+          <td><span class="imp-express">50h</span></td>
+          <td><span class="imp-padrao">90h</span></td>
+          <td class="imp-fat">Até R$ 800.000</td>
+          <td style="font-size:11px;color:var(--text3);">Express: foco virada de loja · Padrão: acompanhamento + treinamentos</td>
+        </tr>
+        <tr>
+          <td>Loja acima de 10 PDVs</td>
+          <td><span class="imp-express">60h</span></td>
+          <td><span class="imp-padrao">105h</span></td>
+          <td class="imp-fat">Até R$ 1.000.000</td>
+          <td style="font-size:11px;color:var(--text3);">Express: foco virada de loja · Padrão: acompanhamento + treinamentos</td>
+        </tr>
+        <tr class="imp-cost-row">
+          <td style="font-weight:500;">Custo médio 2025 (R$ 90/h)</td>
+          <td><span class="imp-express">R$ 7.200</span><span style="font-size:10px;color:var(--text3);display:block;">80h avg</span></td>
+          <td><span class="imp-padrao">R$ 12.600</span><span style="font-size:10px;color:var(--text3);display:block;">140h avg</span></td>
+          <td colspan="2" style="font-size:11px;color:var(--text3);">Referência de custo interno 2025</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Implantação indicator based on faturamento -->
+    <div id="imp-recommendation" style="padding:12px 16px;border-top:1px solid var(--border);display:none;">
+      <div style="font-size:11px;" id="imp-rec-text"></div>
+    </div>
+  </div>
+
+</div><!-- end tab-calc -->
+
+<!-- ══════════════════════════════════════════════════
+     TAB: CMA IA
+══════════════════════════════════════════════════ -->
+<div id="tab-cmaia" class="tab-panel content">
+
+  <div class="cmaia-desc">
+    <strong style="color:var(--text);">Categorização por IAvanço (CMIA 95)</strong><br>
+    Serviço de revisão e categorização do cadastro de produtos do cliente na árvore mercadológica da Avanço.
+    Nossa entrega garante <strong style="color:var(--green);">95% de assertividade</strong>, sendo importante a revisão e validação pelo cliente.
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-title"><span class="dot"></span>TABELA DE PREÇOS — Categorização por IA</div>
+    </div>
+    <div style="overflow:auto;">
+      <table class="cmaia-table">
+        <thead>
+          <tr>
+            <th>Faixa de Produtos</th>
+            <th>Tabela Unit.</th>
+            <th>Mín. 95CM</th>
+            <th>Valor Mínimo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Até 1.000 produtos</td>
+            <td><span class="tag tag-blue">R$ 0,60</span></td>
+            <td style="color:var(--text3);">—</td>
+            <td><span style="color:var(--green);font-family:var(--mono);">R$ 600,00</span></td>
+          </tr>
+          <tr>
+            <td>De 1.001 até 3.000 produtos</td>
+            <td><span class="tag tag-blue">R$ 0,50</span></td>
+            <td><span class="tag tag-green">R$ 0,40</span></td>
+            <td><span style="color:var(--green);font-family:var(--mono);">R$ 1.000,00</span></td>
+          </tr>
+          <tr>
+            <td>De 3.001 até 5.000 produtos</td>
+            <td><span class="tag tag-blue">R$ 0,40</span></td>
+            <td><span class="tag tag-green">R$ 0,30</span></td>
+            <td><span style="color:var(--green);font-family:var(--mono);">R$ 1.500,00</span></td>
+          </tr>
+          <tr>
+            <td>De 5.001 até 10.000 produtos</td>
+            <td><span class="tag tag-blue">R$ 0,30</span></td>
+            <td><span class="tag tag-green">R$ 0,20</span></td>
+            <td><span style="color:var(--green);font-family:var(--mono);">R$ 1.800,00</span></td>
+          </tr>
+          <tr>
+            <td>Acima de 10.000 produtos</td>
+            <td><span class="tag tag-blue">R$ 0,25</span></td>
+            <td><span class="tag tag-green">R$ 0,15</span></td>
+            <td><span style="color:var(--green);font-family:var(--mono);">R$ 2.200,00</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cmaia-note">
+    ⚠️ <strong>Mín. 95CM</strong> — preço negociado. Importante reforçar que garantimos 95% de assertividade.<br>
+    📌 Comissão similar novo cliente: <strong>5%</strong> · Necessidade de apoio e revisão nos primeiros projetos.<br>
+    🔷 <strong>Modelo Robusto Diferenciado</strong> — No NovoAvanço, o diferencial é a automatização.
+  </div>
+
+  <div style="margin-top:16px;">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-title"><span class="dot yellow"></span>VERSÕES</div>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;">
+            <div style="font-weight:600;color:var(--accent);margin-bottom:6px;">V1 — Atual</div>
+            <div style="font-size:12px;color:var(--text2);">Somente nossa árvore mercadológica. Disponível agora.</div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;opacity:0.6;">
+            <div style="font-weight:600;color:var(--yellow);margin-bottom:6px;">V2 — Em breve</div>
+            <div style="font-size:12px;color:var(--text2);">Árvore customizada para o cliente.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab-cmaia -->
+
+<script>
+// ══════════════════════════════════════════════════
+// PRODUCT DATABASE
+// ══════════════════════════════════════════════════
+const PRODUTOS = {
+  "Core": [
+    { nome: "Frente de Loja - PDV", setup: null, mensalidade: 120 },
+    { nome: "NovoAvanço Pro (sem pacote incluso)", setup: 1000, mensalidade: 1000 },
+    { nome: "NovoAvanço - Depósito, filial indústria.", setup: 500, mensalidade: 500 },
+    { nome: "Pacote Franquia 10.000 NFCes", setup: null, mensalidade: 199 },
+    { nome: "NovoAvanço Lite Sped", setup: 1000, mensalidade: 800 },
+    { nome: "NovoAvanço Lite - Simples Nacional", setup: 1000, mensalidade: 600 },
+    { nome: "NovoAvanço Lite - Pacote 5.000 NFCes", setup: null, mensalidade: 99 },
+    { nome: "NovoAvanço Lite - NFe apenas", setup: 1000, mensalidade: 400 },
+  ],
+  "Implantação": [
+    { nome: "Hora técnica implantação (treinamento e visita)", setup: 180, mensalidade: null },
+    { nome: "Hora técnica Desenvolvimento", setup: 260, mensalidade: null },
+    { nome: "Conversão de Dados - BD já conhecido", setup: 1500, mensalidade: null },
+    { nome: "Conversão de Dados - BD novo", setup: 3000, mensalidade: null },
+  ],
+  "TEF": [
+    { nome: "TEF Express - até 4 pdv's", setup: 500, mensalidade: 400 },
+    { nome: "TEF Express - de 5 a 8 pdv's", setup: 500, mensalidade: 550 },
+    { nome: "TEF Express - acima de 9 pdvs", setup: 500, mensalidade: 650 },
+    { nome: "TEF Embarcado até 500k até 3pdvs", setup: 200, mensalidade: 250 },
+    { nome: "Integração Tef Martins", setup: 500, mensalidade: 250 },
+  ],
+  "Módulos Adicionais": [
+    { nome: "Integração API e-commerce e outros", setup: 600, mensalidade: 300 },
+    { nome: "Coletor de Dados - até 2 usuários", setup: 500, mensalidade: 185 },
+    { nome: "Coletor de Dados - usuário adicional", setup: null, mensalidade: 65 },
+    { nome: "Cotação Web", setup: 500, mensalidade: 250 },
+  ],
+  "iMendes - Cadastro Turbo": [
+    { nome: "Cadastro Turbo Imendes e IA - Até 3.000 produtos", setup: 800, mensalidade: 200 },
+    { nome: "Cadastro Turbo Imendes e IA - Até 5.000 produtos", setup: 1000, mensalidade: 250 },
+    { nome: "Cadastro Turbo Imendes e IA - Até 10.000 produtos", setup: 1500, mensalidade: 300 },
+    { nome: "Cadastro Turbo Imendes e IA - Até 20.000 produtos", setup: 2000, mensalidade: 350 },
+    { nome: "Cadastro Turbo Imendes e IA - Acima de 20.000 produtos", setup: 3000, mensalidade: 500 },
+  ],
+  "Geral": [
+    { nome: "Restaurante", setup: 600, mensalidade: 300 },
+  ],
+  "SmartTEF POS Controle": [
+    { nome: "POS Controle - 1 até 5 Licença", setup: 500, mensalidade: 129 },
+    { nome: "POS Controle - Acima de 5 Licenças", setup: 500, mensalidade: 119 },
+  ],
+  "Hub Financeiro": [
+    { nome: "Boleto - por unidade", setup: null, mensalidade: 0.3 },
+    { nome: "Conciliação bancária - até 2 contas.", setup: 600, mensalidade: 300 },
+    { nome: "Conciliação bancária - conta adicional", setup: null, mensalidade: 80 },
+  ],
+};
+
+// Flat lookup
+const PRODUTO_MAP = {};
+Object.values(PRODUTOS).flat().forEach(p => { PRODUTO_MAP[p.nome] = p; });
+
+// Build select HTML
+function buildSelectOptions() {
+  let html = '<option value="" disabled selected>— selecionar produto —</option>';
+  for (const [grupo, produtos] of Object.entries(PRODUTOS)) {
+    html += `<optgroup label="${grupo}">`;
+    produtos.forEach(p => {
+      const setupInfo = p.setup ? `setup R$${p.setup}` : 'sem setup';
+      const mensInfo = p.mensalidade ? `mens. R$${p.mensalidade}` : 'sem mensalidade';
+      html += `<option value="${p.nome}">${p.nome}</option>`;
+    });
+    html += '</optgroup>';
+  }
+  return html;
+}
+const SELECT_OPTIONS = buildSelectOptions();
+
+// ══════════════════════════════════════════════════
+// ROW MANAGEMENT
+// ══════════════════════════════════════════════════
+let rowCount = 0;
+
+function createRow(panel) {
+  rowCount++;
+  const num = panel === 'sim' ? rowCount : '';
+  const isSim = panel === 'sim';
+
+  if (isSim) {
+    return `<tr id="sim-row-${rowCount}" data-row="${rowCount}">
+      <td class="row-num" style="padding-left:14px;">${rowCount}</td>
+      <td style="padding:4px 6px;">
+        <select id="sim-prod-${rowCount}" onchange="onSimChange(${rowCount})">${SELECT_OPTIONS}</select>
+      </td>
+      <td style="padding:4px 4px;">
+        <input type="number" id="sim-qde-${rowCount}" min="0" placeholder="—"
+          oninput="onSimChange(${rowCount})" style="text-align:center;font-family:var(--mono);">
+      </td>
+      <td style="padding:4px 4px;">
+        <input type="number" id="sim-qtd-${rowCount}" min="0" placeholder="—"
+          oninput="onSimChange(${rowCount})" style="text-align:center;font-family:var(--mono);">
+      </td>
+      <td style="padding:4px 4px;">
+        <div class="input-calc empty" id="sim-setup-${rowCount}">—</div>
+      </td>
+      <td style="padding:4px 6px 4px 4px;">
+        <div class="input-calc empty" id="sim-mens-${rowCount}" style="padding-right:8px;">—</div>
+      </td>
+    </tr>`;
+  } else {
+    const n = rowCount;
+    return `<tr id="prop-row-${n}" data-row="${n}">
+      <td class="row-num" style="padding-left:14px;">${n}</td>
+      <td style="padding:4px 6px;color:var(--text2);font-size:12px;" id="prop-prod-${n}">—</td>
+      <td style="text-align:center;font-family:var(--mono);color:var(--text2);font-size:12px;" id="prop-qde-${n}">—</td>
+      <td style="text-align:center;font-family:var(--mono);color:var(--text2);font-size:12px;" id="prop-qtd-${n}">—</td>
+      <td><div class="input-calc empty" id="prop-setup-${n}">—</div></td>
+      <td style="padding-right:6px;"><div class="input-calc empty" id="prop-mens-${n}" style="padding-right:8px;">—</div></td>
+    </tr>`;
+  }
+}
+
+function initRows(n = 16) {
+  const simTbody = document.getElementById('sim-tbody');
+  const propTbody = document.getElementById('prop-tbody');
+  rowCount = 0;
+  simTbody.innerHTML = '';
+  propTbody.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    rowCount++;
+    const r = rowCount;
+    simTbody.innerHTML += `<tr id="sim-row-${r}" data-row="${r}">
+      <td class="row-num" style="padding-left:14px;">${r}</td>
+      <td style="padding:4px 6px;">
+        <select id="sim-prod-${r}" onchange="onSimChange(${r})">${SELECT_OPTIONS}</select>
+      </td>
+      <td style="padding:4px 4px;">
+        <input type="number" id="sim-qde-${r}" min="0" placeholder="—"
+          oninput="onSimChange(${r})" style="text-align:center;font-family:var(--mono);">
+      </td>
+      <td style="padding:4px 4px;">
+        <input type="number" id="sim-qtd-${r}" min="0" placeholder="—"
+          oninput="onSimChange(${r})" style="text-align:center;font-family:var(--mono);">
+      </td>
+      <td style="padding:4px 4px;">
+        <div class="input-calc empty" id="sim-setup-${r}">—</div>
+      </td>
+      <td style="padding:4px 6px 4px 4px;">
+        <div class="input-calc empty" id="sim-mens-${r}" style="padding-right:8px;">—</div>
+      </td>
+    </tr>`;
+
+    propTbody.innerHTML += `<tr id="prop-row-${r}" data-row="${r}">
+      <td class="row-num" style="padding-left:14px;">${r}</td>
+      <td style="padding:4px 6px;color:var(--text2);font-size:12px;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="prop-prod-${r}">—</td>
+      <td style="text-align:center;font-family:var(--mono);color:var(--text2);font-size:12px;" id="prop-qde-${r}">—</td>
+      <td style="text-align:center;font-family:var(--mono);color:var(--text2);font-size:12px;" id="prop-qtd-${r}">—</td>
+      <td><div class="input-calc empty" id="prop-setup-${r}">—</div></td>
+      <td style="padding-right:6px;"><div class="input-calc empty" id="prop-mens-${r}" style="padding-right:8px;">—</div></td>
+    </tr>`;
+  }
+}
+
+function addRow() {
+  const simTbody = document.getElementById('sim-tbody');
+  const propTbody = document.getElementById('prop-tbody');
+  const n = ++rowCount;
+  
+  const simRow = document.createElement('tr');
+  simRow.id = `sim-row-${n}`;
+  simRow.setAttribute('data-row', n);
+  simRow.innerHTML = `
+    <td class="row-num" style="padding-left:14px;">${n}</td>
+    <td style="padding:4px 6px;">
+      <select id="sim-prod-${n}" onchange="onSimChange(${n})">${SELECT_OPTIONS}</select>
+    </td>
+    <td style="padding:4px 4px;">
+      <input type="number" id="sim-qde-${n}" min="0" placeholder="—"
+        oninput="onSimChange(${n})" style="text-align:center;font-family:var(--mono);">
+    </td>
+    <td style="padding:4px 4px;">
+      <input type="number" id="sim-qtd-${n}" min="0" placeholder="—"
+        oninput="onSimChange(${n})" style="text-align:center;font-family:var(--mono);">
+    </td>
+    <td style="padding:4px 4px;">
+      <div class="input-calc empty" id="sim-setup-${n}">—</div>
+    </td>
+    <td style="padding:4px 6px 4px 4px;">
+      <div class="input-calc empty" id="sim-mens-${n}" style="padding-right:8px;">—</div>
+    </td>`;
+  simTbody.appendChild(simRow);
+
+  const propRow = document.createElement('tr');
+  propRow.id = `prop-row-${n}`;
+  propRow.setAttribute('data-row', n);
+  propRow.innerHTML = `
+    <td class="row-num" style="padding-left:14px;">${n}</td>
+    <td style="padding:4px 6px;color:var(--text2);font-size:12px;" id="prop-prod-${n}">—</td>
+    <td style="text-align:center;font-family:var(--mono);color:var(--text2);font-size:12px;" id="prop-qde-${n}">—</td>
+    <td style="text-align:center;font-family:var(--mono);color:var(--text2);font-size:12px;" id="prop-qtd-${n}">—</td>
+    <td><div class="input-calc empty" id="prop-setup-${n}">—</div></td>
+    <td style="padding-right:6px;"><div class="input-calc empty" id="prop-mens-${n}" style="padding-right:8px;">—</div></td>`;
+  propTbody.appendChild(propRow);
+}
+
+function removeLastRow() {
+  if (rowCount <= 1) return;
+  const simRow = document.getElementById(`sim-row-${rowCount}`);
+  const propRow = document.getElementById(`prop-row-${rowCount}`);
+  if (simRow) simRow.remove();
+  if (propRow) propRow.remove();
+  rowCount--;
+  calcTotals();
+}
+
+// ══════════════════════════════════════════════════
+// CALCULATION LOGIC
+// ══════════════════════════════════════════════════
+function fmt(val) {
+  if (val === null || val === undefined || val === '') return '—';
+  return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function onSimChange(row) {
+  const prodSel = document.getElementById(`sim-prod-${row}`);
+  const qdeEl = document.getElementById(`sim-qde-${row}`);
+  const qtdEl = document.getElementById(`sim-qtd-${row}`);
+  const setupEl = document.getElementById(`sim-setup-${row}`);
+  const mensEl = document.getElementById(`sim-mens-${row}`);
+
+  const prodNome = prodSel ? prodSel.value : '';
+  const qde = parseFloat(qdeEl ? qdeEl.value : '') || 0;
+  const qtd = parseFloat(qtdEl ? qtdEl.value : '') || 0;
+
+  const prod = PRODUTO_MAP[prodNome];
+
+  // Setup
+  if (setupEl) {
+    if (prod && prod.setup !== null && qde > 0) {
+      const val = prod.setup * qde;
+      setupEl.textContent = fmt(val);
+      setupEl.className = 'input-calc has-value';
+    } else {
+      setupEl.textContent = '—';
+      setupEl.className = 'input-calc empty';
+    }
+  }
+
+  // Mensalidade
+  if (mensEl) {
+    if (prod && prod.mensalidade !== null && qtd > 0) {
+      const val = prod.mensalidade * qtd;
+      mensEl.textContent = fmt(val);
+      mensEl.className = 'input-calc has-value';
+    } else {
+      mensEl.textContent = '—';
+      mensEl.className = 'input-calc empty';
+    }
+  }
+
+  // Mirror to Proposta
+  mirrorToProposta(row);
+  calcTotals();
+}
+
+function mirrorToProposta(row) {
+  const prodSel = document.getElementById(`sim-prod-${row}`);
+  const qdeEl = document.getElementById(`sim-qde-${row}`);
+  const qtdEl = document.getElementById(`sim-qtd-${row}`);
+  const setupEl = document.getElementById(`sim-setup-${row}`);
+  const mensEl = document.getElementById(`sim-mens-${row}`);
+
+  const propProd = document.getElementById(`prop-prod-${row}`);
+  const propQde = document.getElementById(`prop-qde-${row}`);
+  const propQtd = document.getElementById(`prop-qtd-${row}`);
+  const propSetup = document.getElementById(`prop-setup-${row}`);
+  const propMens = document.getElementById(`prop-mens-${row}`);
+
+  if (!propProd) return;
+  propProd.textContent = prodSel && prodSel.value ? prodSel.value : '—';
+  propQde.textContent = qdeEl && qdeEl.value ? qdeEl.value : '—';
+  propQtd.textContent = qtdEl && qtdEl.value ? qtdEl.value : '—';
+
+  if (propSetup && setupEl) {
+    propSetup.textContent = setupEl.textContent;
+    propSetup.className = setupEl.className;
+  }
+  if (propMens && mensEl) {
+    propMens.textContent = mensEl.textContent;
+    propMens.className = mensEl.className;
+  }
+}
+
+function parseVal(elId) {
+  const el = document.getElementById(elId);
+  if (!el || el.textContent === '—') return 0;
+  return parseFloat(el.textContent.replace('R$ ', '').replace(/\./g, '').replace(',', '.')) || 0;
+}
+
+function calcTotals() {
+  let totalSetup = 0, totalMens = 0;
+  for (let r = 1; r <= rowCount; r++) {
+    totalSetup += parseVal(`sim-setup-${r}`);
+    totalMens += parseVal(`sim-mens-${r}`);
+  }
+
+  document.getElementById('sim-total-setup').textContent = fmt(totalSetup);
+  document.getElementById('sim-total-mens').textContent = fmt(totalMens);
+  document.getElementById('sim-min-setup').textContent = fmt(totalSetup * 0.5);
+  document.getElementById('sim-min-mens').textContent = fmt(totalMens * 0.8);
+
+  document.getElementById('prop-total-setup').textContent = fmt(totalSetup);
+  document.getElementById('prop-total-mens').textContent = fmt(totalMens);
+
+  calcProposta();
+}
+
+function calcProposta() {
+  const propTotalSetup = parseVal('prop-total-setup');
+  const propTotalMens = parseVal('prop-total-mens');
+
+  const descSetup = parseFloat(document.getElementById('desc-setup').value) || 0;
+  const descMensPct = parseFloat(document.getElementById('desc-mens-pct').value) || 0;
+
+  const finalSetup = Math.max(0, propTotalSetup - descSetup);
+  const finalMens = propTotalMens * (1 - descMensPct / 100);
+
+  document.getElementById('prop-final-setup').textContent = fmt(finalSetup);
+  document.getElementById('prop-final-mens').textContent = fmt(finalMens);
+
+  // Info labels
+  const setupInfo = document.getElementById('prop-desc-setup-info');
+  const mensInfo = document.getElementById('prop-desc-mens-info');
+
+  if (descSetup > 0 && propTotalSetup > 0) {
+    const pct = ((descSetup / propTotalSetup) * 100).toFixed(1);
+    setupInfo.textContent = `Desconto de ${pct}% (R$ ${descSetup.toLocaleString('pt-BR', {minimumFractionDigits: 2})})`;
+  } else {
+    setupInfo.textContent = '—';
+  }
+
+  if (descMensPct > 0) {
+    const val = propTotalMens * (descMensPct / 100);
+    mensInfo.textContent = `− R$ ${val.toLocaleString('pt-BR', {minimumFractionDigits: 2})} (${descMensPct}%)`;
+  } else {
+    mensInfo.textContent = '—';
+  }
+
+  calcFaturamento();
+}
+
+function calcFaturamento() {
+  const fat = parseFloat(document.getElementById('faturamento').value) || 0;
+  const fatMin = document.getElementById('fat-min');
+  const fatTeto = document.getElementById('fat-teto');
+  const fatStatus = document.getElementById('fat-status');
+  const fatDesc = document.getElementById('fat-desc');
+  const impRec = document.getElementById('imp-recommendation');
+  const impRecText = document.getElementById('imp-rec-text');
+
+  if (fat <= 0) {
+    fatMin.textContent = '—';
+    fatTeto.textContent = '—';
+    fatStatus.className = 'status-neutral';
+    fatStatus.textContent = 'Informe o faturamento';
+    fatDesc.style.display = 'none';
+    impRec.style.display = 'none';
+    return;
+  }
+
+  const refMin = fat * 0.002;
+  const refTeto = fat * 0.004;
+  fatMin.textContent = fmt(refMin);
+  fatTeto.textContent = fmt(refTeto);
+
+  const mensAtual = parseVal('prop-final-mens') || parseVal('sim-total-mens');
+
+  if (mensAtual > 0) {
+    if (mensAtual >= refMin) {
+      fatStatus.className = 'status-ok';
+      fatStatus.textContent = '✓ Ok dentro do mínimo';
+      fatDesc.style.display = 'block';
+      fatDesc.innerHTML = `Mensalidade atual <strong style="color:var(--green);">${fmt(mensAtual)}</strong> está acima do mínimo de 0,2% (${fmt(refMin)})`;
+    } else {
+      fatStatus.className = 'status-alert';
+      fatStatus.textContent = '⚠ Atenção! Abaixo do mínimo';
+      fatDesc.style.display = 'block';
+      fatDesc.innerHTML = `Mensalidade atual <strong style="color:var(--red);">${fmt(mensAtual)}</strong> está abaixo do mínimo de 0,2% (${fmt(refMin)})`;
+    }
+  } else {
+    fatStatus.className = 'status-neutral';
+    fatStatus.textContent = 'Informe os produtos';
+    fatDesc.style.display = 'none';
+  }
+
+  // Implantação recommendation
+  impRec.style.display = 'block';
+  let recHtml = '';
+  if (fat <= 200000) {
+    recHtml = `📍 Faturamento até R$ 200.000 → <strong style="color:var(--accent);">Express elegível</strong> para lojas de 1 a 2 PDVs.`;
+  } else if (fat <= 500000) {
+    recHtml = `📍 Faturamento até R$ 500.000 → <strong style="color:var(--accent);">Express elegível</strong> para lojas até 4 PDVs.`;
+  } else if (fat <= 800000) {
+    recHtml = `📍 Faturamento até R$ 800.000 → <strong style="color:var(--accent);">Express elegível</strong> para lojas até 8 PDVs.`;
+  } else if (fat <= 1000000) {
+    recHtml = `📍 Faturamento até R$ 1.000.000 → <strong style="color:var(--accent);">Express elegível</strong> para lojas até 10 PDVs.`;
+  } else {
+    recHtml = `📍 Faturamento acima de R$ 1.000.000 → <strong style="color:var(--yellow);">Implantação Padrão recomendada</strong>.`;
+  }
+  impRecText.innerHTML = recHtml;
+}
+
+// ══════════════════════════════════════════════════
+// TAB NAVIGATION
+// ══════════════════════════════════════════════════
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const idx = id === 'calc' ? 0 : 1;
+  tabs[idx].classList.add('active');
+}
+
+function clearAll() {
+  if (!confirm('Limpar todos os dados preenchidos?')) return;
+  initRows(16);
+  document.getElementById('desc-setup').value = '';
+  document.getElementById('desc-mens-pct').value = '';
+  document.getElementById('faturamento').value = '';
+  calcTotals();
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+initRows(16);
+
+// Register Service Worker (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('SW registrado ✓'))
+      .catch(e => console.log('SW erro:', e));
+  });
+}
+</script>
+<!-- ══════════════════════════════════════════════════
+     MODAL: PROPOSTA DE ADESÃO
+══════════════════════════════════════════════════ -->
+<div id="proposta-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);overflow-y:auto;padding:30px 20px;">
+  <div style="max-width:960px;margin:0 auto;">
+    <!-- Modal header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div style="color:#fff;font-family:'Sora',sans-serif;font-size:16px;font-weight:600;">Pré-visualização da Proposta</div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="imprimirProposta()" style="background:#8DC63F;color:#1B3A6E;font-weight:700;padding:8px 18px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:'Sora',sans-serif;">⎙ Imprimir / Salvar PDF</button>
+        <button onclick="fecharProposta()" style="background:rgba(255,255,255,0.15);color:#fff;padding:8px 16px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:'Sora',sans-serif;">✕ Fechar</button>
+      </div>
+    </div>
+    <!-- Slides container -->
+    <div id="proposta-slides"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// PROPOSTA GENERATION
+// ══════════════════════════════════════════════════
+
+const AVANCO_NAVY = '#1B3A6E';
+const AVANCO_GREEN = '#8DC63F';
+
+function fmtBR(val) {
+  if (!val && val !== 0) return '—';
+  return 'R$ ' + parseFloat(val).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function getClientData() {
+  return {
+    nome: document.getElementById('cli-nome').value || 'Cliente',
+    cnpj: document.getElementById('cli-cnpj').value || '',
+    tel: document.getElementById('cli-tel').value || '',
+    responsavel: document.getElementById('cli-responsavel').value || '',
+    pagamento: document.getElementById('cli-pagamento').value || 'Entrada via PIX mais 3x boleto',
+    validade: document.getElementById('cli-validade').value || '7 dias',
+    implantacao: document.getElementById('cli-implantacao').value || 'PRESENCIAL — Padrão',
+  };
+}
+
+function getPropostaItems() {
+  const setupItems = [], mensItems = [];
+  for (let r = 1; r <= rowCount; r++) {
+    const prodEl = document.getElementById(`sim-prod-${r}`);
+    const qdeEl = document.getElementById(`sim-qde-${r}`);
+    const qtdEl = document.getElementById(`sim-qtd-${r}`);
+    if (!prodEl || !prodEl.value) continue;
+    const nome = prodEl.value;
+    const prod = PRODUTO_MAP[nome];
+    if (!prod) continue;
+    const qde = parseFloat(qdeEl?.value) || 0;
+    const qtd = parseFloat(qtdEl?.value) || 0;
+    if (prod.setup !== null && qde > 0) {
+      setupItems.push({ nome, qde, unitSetup: prod.setup, total: prod.setup * qde });
+    }
+    if (prod.mensalidade !== null && qtd > 0) {
+      mensItems.push({ nome, qtd, unitMens: prod.mensalidade, total: prod.mensalidade * qtd });
+    }
+  }
+  return { setupItems, mensItems };
+}
+
+function slideWrapper(sideLabel, content) {
+  return `
+  <div style="background:${AVANCO_NAVY};border-radius:12px;overflow:hidden;margin-bottom:20px;display:flex;font-family:'Sora',sans-serif;min-height:520px;">
+    <!-- Vertical label -->
+    <div style="background:${AVANCO_NAVY};width:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-right:2px solid ${AVANCO_GREEN};">
+      <div style="transform:rotate(-90deg);white-space:nowrap;font-size:22px;font-weight:800;letter-spacing:0.02em;color:#fff;">
+        <span style="color:${AVANCO_GREEN}">Proposta</span> <span style="color:#fff;">de</span> <span style="color:#fff;">adesão</span>
+      </div>
+    </div>
+    <!-- Content -->
+    <div style="flex:1;padding:32px 36px;color:#fff;">
+      ${content}
+    </div>
+  </div>`;
+}
+
+function buildSlideSetup(client, setupItems, descSetup, totalSetupBruto) {
+  const totalFinal = Math.max(0, totalSetupBruto - descSetup);
+  const hasDiscount = descSetup > 0 && totalSetupBruto > 0;
+  const implantacao = client.implantacao;
+
+  let rows = '';
+  setupItems.forEach(item => {
+    const label = item.qde > 1 ? `${item.qde}x ${item.nome}` : item.nome;
+    rows += `
+    <tr>
+      <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);vertical-align:top;">
+        <div style="font-weight:700;font-size:14px;color:#fff;">${label}</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;">Licença — ${item.qde} un. × ${fmtBR(item.unitSetup)}</div>
+      </td>
+      <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);text-align:right;vertical-align:top;white-space:nowrap;">
+        <span style="font-size:15px;font-weight:600;color:#fff;">${fmtBR(item.total)}</span>
+      </td>
+    </tr>`;
+  });
+
+  // Implantação row
+  rows += `
+    <tr>
+      <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);vertical-align:top;">
+        <div style="font-weight:700;font-size:14px;color:#fff;">Implantação e treinamento — <span style="text-decoration:underline;">${implantacao}</span></div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">
+          — Conversão de dados de cadastros<br>
+          — Treinamentos para os usuários<br>
+          — Virada da loja<br>
+          — Coordenação do projeto<br>
+          — Acompanhamento pós virada
+        </div>
+      </td>
+      <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);text-align:right;vertical-align:top;">
+        <span style="font-size:13px;color:rgba(255,255,255,0.4);">incluso</span>
+      </td>
+    </tr>`;
+
+  const totalRow = hasDiscount
+    ? `<div style="font-size:16px;text-decoration:line-through;color:rgba(255,255,255,0.4);margin-bottom:2px;">${fmtBR(totalSetupBruto)}</div>
+       <div style="font-size:28px;font-weight:800;color:${AVANCO_GREEN};">${fmtBR(totalFinal)}</div>`
+    : `<div style="font-size:28px;font-weight:800;color:${AVANCO_GREEN};">${fmtBR(totalSetupBruto)}</div>`;
+
+  const content = `
+    <div style="border:2px solid ${AVANCO_GREEN};border-radius:10px;overflow:hidden;">
+      <div style="padding:14px 20px;border-bottom:1px solid rgba(141,198,63,0.4);text-align:center;">
+        <span style="font-size:16px;font-weight:700;text-decoration:underline;color:#fff;">Licenças e serviços de implantação e treinamento</span>
+      </div>
+      <div style="padding:0 20px;">
+        <table style="width:100%;border-collapse:collapse;">${rows}</table>
+      </div>
+      <div style="background:rgba(0,0,0,0.25);padding:14px 20px;display:flex;justify-content:flex-end;align-items:center;gap:20px;border-top:1px solid rgba(141,198,63,0.4);">
+        <span style="font-size:18px;font-weight:800;color:#fff;">TOTAL</span>
+        <div style="text-align:right;">${totalRow}</div>
+      </div>
+    </div>`;
+  return slideWrapper('Proposta de adesão', content);
+}
+
+function buildSlideMensalidade(client, mensItems, descPct, totalMensBruto) {
+  const totalFinal = totalMensBruto * (1 - descPct / 100);
+  const hasDiscount = descPct > 0;
+
+  let rows = '';
+  mensItems.forEach(item => {
+    const label = item.qtd > 1 ? `${item.qtd}x ${item.nome}` : item.nome;
+    rows += `
+    <tr>
+      <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);vertical-align:top;">
+        <div style="font-weight:700;font-size:14px;color:#fff;">${label}</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;">${item.qtd} un. × ${fmtBR(item.unitMens)}/mês</div>
+      </td>
+      <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1);text-align:right;vertical-align:top;white-space:nowrap;">
+        <span style="font-size:15px;font-weight:600;color:#fff;">${fmtBR(item.total)}</span>
+      </td>
+    </tr>`;
+  });
+
+  const totalRow = hasDiscount
+    ? `<div style="font-size:16px;text-decoration:line-through;color:rgba(255,255,255,0.4);margin-bottom:2px;">${fmtBR(totalMensBruto)}</div>
+       <div style="font-size:28px;font-weight:800;color:${AVANCO_GREEN};">${fmtBR(totalFinal)}</div>`
+    : `<div style="font-size:28px;font-weight:800;color:${AVANCO_GREEN};">${fmtBR(totalMensBruto)}</div>`;
+
+  const content = `
+    <div style="border:2px solid ${AVANCO_GREEN};border-radius:10px;overflow:hidden;">
+      <div style="padding:14px 20px;border-bottom:1px solid rgba(141,198,63,0.4);text-align:center;">
+        <span style="font-size:16px;font-weight:700;text-decoration:underline;color:#fff;">Manutenção e suporte mensal</span>
+      </div>
+      <div style="padding:0 20px;">
+        <table style="width:100%;border-collapse:collapse;">${rows}</table>
+      </div>
+      <div style="background:rgba(0,0,0,0.25);padding:14px 20px;display:flex;justify-content:flex-end;align-items:center;gap:20px;border-top:1px solid rgba(141,198,63,0.4);">
+        <span style="font-size:18px;font-weight:800;color:#fff;">TOTAL</span>
+        <div style="text-align:right;">${totalRow}</div>
+      </div>
+    </div>`;
+  return slideWrapper('Proposta de adesão', content);
+}
+
+function buildSlideCondicoes(client) {
+  const hoje = new Date();
+  const dataStr = hoje.toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+  const content = `
+    <div style="border:2px solid ${AVANCO_GREEN};border-radius:10px;overflow:hidden;">
+      <div style="padding:14px 20px;border-bottom:1px solid rgba(141,198,63,0.4);text-align:center;">
+        <span style="font-size:16px;font-weight:700;color:#fff;">Condições da proposta</span>
+      </div>
+      <div style="padding:24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <!-- Left -->
+        <div style="display:flex;flex-direction:column;gap:22px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;margin-top:2px;">💲</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:4px;color:#fff;">FORMA DE PAGAMENTO:</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.8);">${client.pagamento}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;margin-top:2px;">📅</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:4px;color:#fff;">DATA DA PROPOSTA</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.8);">${dataStr}<br>Válida por ${client.validade}.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;margin-top:2px;">👤</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:4px;color:#fff;">Felipe Almeida</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.8);">31 99611-4493</div>
+              ${client.nome ? `<div style="margin-top:8px;font-size:12px;padding:6px 10px;background:rgba(141,198,63,0.15);border-radius:6px;border:1px solid rgba(141,198,63,0.3);color:${AVANCO_GREEN};">Cliente: <strong>${client.nome}</strong>${client.cnpj ? `<br>CNPJ: ${client.cnpj}` : ''}${client.responsavel ? `<br>Resp: ${client.responsavel}` : ''}</div>` : ''}
+            </div>
+          </div>
+        </div>
+        <!-- Right -->
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:12px;color:#fff;">OBSERVAÇÕES</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:8px;font-size:12px;color:rgba(255,255,255,0.8);line-height:1.5;">
+              <span style="color:${AVANCO_GREEN};font-weight:700;flex-shrink:0;">→</span>
+              <span>Nos atendimentos presenciais, despesas de deslocamento, estadia e alimentação são <u>responsabilidade do cliente</u>. O deslocamento em veículo próprio será cobrado 25% do litro da gasolina por km rodado (conforme ANP).</span>
+            </div>
+            <div style="display:flex;gap:8px;font-size:12px;color:rgba(255,255,255,0.8);line-height:1.5;">
+              <span style="color:${AVANCO_GREEN};font-weight:700;flex-shrink:0;">→</span>
+              <span>A hora técnica para serviços in-loco não contemplados pela proposta é de R$ 200,00.</span>
+            </div>
+            <div style="display:flex;gap:8px;font-size:12px;color:rgba(255,255,255,0.8);line-height:1.5;">
+              <span style="color:${AVANCO_GREEN};font-weight:700;flex-shrink:0;">→</span>
+              <span>Desenvolvimentos específicos serão orçados e enviados para aprovação à parte.</span>
+            </div>
+            <div style="display:flex;gap:8px;font-size:12px;color:rgba(255,255,255,0.8);line-height:1.5;">
+              <span style="color:${AVANCO_GREEN};font-weight:700;flex-shrink:0;">→</span>
+              <span>Suporte ao cliente em horário comercial. Plantão Frente de Loja (PDV): sábados 08:00–18:00, domingos e feriados 08:00–14:00.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  return slideWrapper('Proposta de adesão', content);
+}
+
+function abrirProposta() {
+  const client = getClientData();
+  const { setupItems, mensItems } = getPropostaItems();
+
+  const descSetup = parseFloat(document.getElementById('desc-setup').value) || 0;
+  const descMensPct = parseFloat(document.getElementById('desc-mens-pct').value) || 0;
+  const totalSetupBruto = setupItems.reduce((s, i) => s + i.total, 0);
+  const totalMensBruto = mensItems.reduce((s, i) => s + i.total, 0);
+
+  let slides = '';
+
+  if (setupItems.length > 0) {
+    slides += buildSlideSetup(client, setupItems, descSetup, totalSetupBruto);
+  } else {
+    slides += `<div style="background:rgba(255,255,255,0.05);border:1px dashed rgba(255,255,255,0.2);border-radius:10px;padding:24px;text-align:center;color:rgba(255,255,255,0.4);margin-bottom:20px;font-family:'Sora',sans-serif;">
+      Nenhum item com Setup preenchido na simulação.</div>`;
+  }
+
+  if (mensItems.length > 0) {
+    slides += buildSlideMensalidade(client, mensItems, descMensPct, totalMensBruto);
+  } else {
+    slides += `<div style="background:rgba(255,255,255,0.05);border:1px dashed rgba(255,255,255,0.2);border-radius:10px;padding:24px;text-align:center;color:rgba(255,255,255,0.4);margin-bottom:20px;font-family:'Sora',sans-serif;">
+      Nenhum item com Mensalidade preenchido na simulação.</div>`;
+  }
+
+  slides += buildSlideCondicoes(client);
+
+  document.getElementById('proposta-slides').innerHTML = slides;
+  document.getElementById('proposta-modal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharProposta() {
+  document.getElementById('proposta-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function imprimirProposta() {
+  const slides = document.getElementById('proposta-slides').innerHTML;
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <title>Proposta — Avanço Informática</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { background:#1B3A6E; font-family:'Sora',sans-serif; padding:20px; }
+      @media print {
+        body { padding:0; background:#1B3A6E; }
+        @page { margin:0; size:A4 landscape; }
+        div[style*="margin-bottom:20px"] { page-break-after:always; margin-bottom:0 !important; }
+      }
+    </style>
+  </head><body>${slides}</body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 600);
+}
+</script>
+</body>
+</html>
